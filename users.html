@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolphin CRM - Users</title>
+    <script src="js/auth_users.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Dolphin CRM</h1>
+    </header>
+
+    <aside>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="new-contact.html">New Contact</a></li>
+                <li><a href="users.html">Users</a></li>
+                <li><button type="button" id="logout-btn">Logout</button></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div>
+            <h2>Users</h2>
+            <a href="new-user.html">+ Add User</a>
+        </div>
+
+        <div id="feedback-msg"></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody id="users-table-body">
+                <!-- Populated dynamically via fetch() -->
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
