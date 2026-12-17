@@ -1,11 +1,10 @@
-CREATE DATABASE IF NOT EXISTS dolphin_crm;
+CREATE DATABASE IF NOT EXISTS dolphin_crm
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
 USE dolphin_crm;
 
-DROP TABLE IF EXISTS notes;
-DROP TABLE IF EXISTS contacts;
-DROP TABLE IF EXISTS users;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     firstname VARCHAR(100) NOT NULL,
     lastname VARCHAR(100) NOT NULL,
@@ -13,9 +12,9 @@ CREATE TABLE users (
     email VARCHAR(150) NOT NULL UNIQUE,
     role VARCHAR(20) NOT NULL DEFAULT 'Member',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB;
 
-CREATE TABLE contacts (
+CREATE TABLE IF NOT EXISTS contacts (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(20) NOT NULL,
     firstname VARCHAR(100) NOT NULL,
@@ -28,27 +27,21 @@ CREATE TABLE contacts (
     created_by INT NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (assigned_to) REFERENCES users(id),
-    FOREIGN KEY (created_by) REFERENCES users(id)
-);
+    CONSTRAINT fk_contacts_assigned_to FOREIGN KEY (assigned_to) REFERENCES users(id),
+    CONSTRAINT fk_contacts_created_by FOREIGN KEY (created_by) REFERENCES users(id)
+) ENGINE=InnoDB;
 
-CREATE TABLE notes (
+CREATE TABLE IF NOT EXISTS notes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     contact_id INT NOT NULL,
     comment TEXT NOT NULL,
     created_by INT NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE,
-    FOREIGN KEY (created_by) REFERENCES users(id)
-);
+    CONSTRAINT fk_notes_contact FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE,
+    CONSTRAINT fk_notes_created_by FOREIGN KEY (created_by) REFERENCES users(id)
+) ENGINE=InnoDB;
 
--- Seed Admin User (Email: admin@project2.com | Password: password123)
-INSERT INTO users (firstname, lastname, password, email, role, created_at)
-VALUES (
-    'Admin',
-    'User',
-    '$2y$12$Jx2OqAvcLsM8NHTWHnyVEepYFEwcFBSvrQaTv5NZU.kLmLbvfyqAW',
-    'admin@project2.com',
-    'Admin',
-    NOW()
-);
+-- Admin login: admin@project2.com / password123
+INSERT INTO users (firstname, lastname, password, email, role)
+SELECT 'Admin', 'User', '$2y$12$Jx2OqAvcLsM8NHTWHnyVEepYFEwcFBSvrQaTv5NZU.kLmLbvfyqAW', 'admin@project2.com', 'Admin'
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = 'admin@project2.com');

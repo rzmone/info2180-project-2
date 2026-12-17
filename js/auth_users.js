@@ -22,8 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await res.json();
 
                 if (data.status === 'success') {
-                    // Swap destination easily once dashboard.html is ready
-                    window.location.href = 'users.html';
+                    window.location.href = 'dashboard.html';
                 } else {
                     showFeedback(data.message, true);
                 }
