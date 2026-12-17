@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolphin CRM - New User</title>
+    <script src="js/auth_users.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Dolphin CRM</h1>
+    </header>
+
+    <aside>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="new-contact.html">New Contact</a></li>
+                <li><a href="users.html">Users</a></li>
+                <li><button type="button" id="logout-btn">Logout</button></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <h2>New User</h2>
+        <div id="feedback-msg"></div>
+
+        <form id="new-user-form">
+            <div>
+                <label for="firstname">First Name</label>
+                <input type="text" id="firstname" name="firstname" placeholder="Jane" required>
+            </div>
+            <div>
+                <label for="lastname">Last Name</label>
+                <input type="text" id="lastname" name="lastname" placeholder="Doe" required>
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="something@example.com" required>
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div>
+                <label for="role">Role</label>
+                <select id="role" name="role">
+                    <option value="Member" selected>Member</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <button type="submit">Save</button>
+        </form>
+    </main>
+</body>
+</html>
