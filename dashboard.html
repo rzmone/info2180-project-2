@@ -6,14 +6,19 @@
     <meta name="description" content="View and filter your Dolphin CRM contacts.">
     <title>Dolphin CRM - Dashboard</title>
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="add-contact.css">
+    <link rel="stylesheet" href="css/accounts.css">
+    <script src="add-contact.js" defer></script>
     <script src="js/dashboard.js" defer></script>
+    <script src="js/auth_users.js" defer></script>
+    <script src="js/navigation.js" defer></script>
 </head>
 <body>
     <aside class="sidebar" aria-label="Main navigation">
         <a class="brand" href="dashboard.html"><span class="brand-mark" aria-hidden="true">D</span><span>Dolphin<span class="brand-light">CRM</span></span></a>
         <nav>
             <a class="nav-link active" href="dashboard.html" aria-current="page"><span aria-hidden="true">▦</span> Dashboard</a>
-            <a class="nav-link" href="new-contact.html"><span aria-hidden="true">＋</span> Add Contact</a>
+            <a class="nav-link" href="add-contact.php"><span aria-hidden="true">＋</span> Add Contact</a>
             <a class="nav-link" href="users.html"><span aria-hidden="true">♙</span> Users</a>
         </nav>
         <div class="sidebar-bottom"><span class="sidebar-caption">CUSTOMER RELATIONSHIPS</span><span class="sidebar-note">Keep every conversation moving.</span></div>
@@ -28,7 +33,7 @@
         <main class="page-content">
             <section class="page-heading">
                 <div><p class="eyebrow">YOUR CUSTOMER HUB</p><h1>Contacts</h1><p class="page-subtitle">Keep track of the people and conversations that move your business forward.</p></div>
-                <a class="primary-button" href="new-contact.html"><span aria-hidden="true">＋</span> Add New Contact</a>
+                <a class="primary-button" href="add-contact.php"><span aria-hidden="true">＋</span> Add New Contact</a>
             </section>
 
             <section class="contacts-card" aria-labelledby="contacts-heading">
@@ -51,5 +56,9 @@
             <footer class="page-footer">Dolphin CRM <span aria-hidden="true">·</span> Make every relationship count.</footer>
         </main>
     </div>
+    <dialog id="contact-dialog" aria-label="Contact">
+        <form method="dialog"><button class="primary-button">← Back to contacts</button></form>
+        <div id="content" aria-live="polite"></div>
+    </dialog>
 </body>
 </html>

@@ -4,32 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dolphin CRM - Users</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="add-contact.css">
+    <link rel="stylesheet" href="css/accounts.css">
+    <script src="add-contact.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
     <script src="js/auth_users.js" defer></script>
+    <script src="js/navigation.js" defer></script>
 </head>
-<body>
-    <header>
-        <h1>Dolphin CRM</h1>
-    </header>
-
-    <aside>
-        <nav>
-            <ul>
-                <li><a href="dashboard.html">Home</a></li>
-                <li><a href="new-contact.html">New Contact</a></li>
-                <li><a href="users.html">Users</a></li>
-                <li><button type="button" id="logout-btn">Logout</button></li>
-            </ul>
-        </nav>
-    </aside>
-
-    <main>
-        <div>
-            <h2>Users</h2>
-            <a href="new-user.html">+ Add User</a>
+<body hidden>
+    <main class="page-content accounts">
+        <div class="page-heading">
+            <h1>Users</h1>
+            <a class="primary-button" href="new-user.html"><span aria-hidden="true">＋</span> Add User</a>
         </div>
 
-        <div id="feedback-msg"></div>
+        <div id="feedback-msg" role="status"></div>
 
+        <div class="contacts-card table-wrap">
         <table>
             <thead>
                 <tr>
@@ -43,6 +35,7 @@
                 <!-- Populated dynamically via fetch() -->
             </tbody>
         </table>
+        </div>
     </main>
 </body>
 </html>

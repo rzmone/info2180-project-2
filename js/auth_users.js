@@ -1,10 +1,10 @@
-document.addEventListener('DOMContentLoaded', () => {
+function initAccounts() {
     const feedback = document.getElementById('feedback-msg');
 
     const showFeedback = (message, isError = false) => {
         if (!feedback) return;
         feedback.textContent = message;
-        feedback.style.color = isError ? 'red' : 'green';
+        feedback.classList.toggle('error', isError);
     };
 
     // 1. LOGIN FORM HANDLER
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await res.json();
 
                 if (data.status === 'success') {
-                    window.location.href = 'dashboard.html';
+                    navigate('dashboard.html', 'replace');
                 } else {
                     showFeedback(data.message, true);
                 }
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <tr>
                             <td>${user.firstname} ${user.lastname}</td>
                             <td>${user.email}</td>
-                            <td>${user.role}</td>
+                            <td><span class="role">${user.role}</span></td>
                             <td>${user.created_at}</td>
                         </tr>
                     `).join('');
@@ -87,20 +87,4 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-
-    // 4. LOGOUT BUTTON HANDLER
-    const logoutBtn = document.getElementById('logout-btn');
-    if (logoutBtn) {
-        logoutBtn.addEventListener('click', async () => {
-            try {
-                const res = await fetch('api/logout.php', { method: 'POST' });
-                const data = await res.json();
-                if (data.status === 'success') {
-                    window.location.href = 'login.html';
-                }
-            } catch (err) {
-                showFeedback('Logout failed.', true);
-            }
-        });
-    }
-});
+}

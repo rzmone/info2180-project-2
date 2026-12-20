@@ -1,0 +1,63 @@
+/* Account pages use the dark header and indigo actions from the project brief. */
+.login, .admin { --blue: #4f46e5; background: #f4f5f8; font-family: "Segoe UI", sans-serif; }
+.login header, .admin .brand {
+    height: 64px; padding: 0 26px; background: var(--navy); color: white;
+    display: flex; align-items: center;
+}
+.login .brand, .admin .brand { margin: 0; font-size: 17px; gap: 10px; }
+.login .brand-mark, .admin .brand-mark { width: 29px; height: 29px; border-radius: 9px; }
+.login main, .login footer { width: min(380px, 88%); margin: 0 auto; text-align: center; }
+.login main { padding-top: clamp(56px, 15vh, 160px); }
+.login h1 { margin-bottom: 28px; }
+.login footer { margin-top: 38px; padding: 13px 0; border-top: 1px solid #d8dde6; color: #626c7d; font-size: 13px; }
+#login-form { display: grid; gap: 14px; }
+#login-form label { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+#login-form input, #new-user-form :is(input,select) {
+    padding: 12px 14px; border: 1px solid #ccd3df; border-radius: 6px;
+    background: white; color: var(--ink); width: 100%; font: inherit;
+}
+:is(#login-form,#new-user-form) :is(input,select):focus {
+    outline: 3px solid #4f46e520; border-color: var(--blue);
+}
+#login-form button, .accounts .primary-button {
+    cursor: pointer; border: none; background: var(--blue); color: white;
+    font: 600 14px "Segoe UI", sans-serif; min-height: 42px; border-radius: 6px;
+}
+#login-form button:hover, .accounts .primary-button:hover { background: #3930c5; }
+:is(.login,.admin) #feedback-msg:not(:empty) { margin-bottom: 16px; color: #087053; }
+:is(.login,.admin) #feedback-msg.error:not(:empty) { color: #b42335; }
+.admin .sidebar { background: white; padding-top: 88px; border-right: 1px solid var(--line); }
+.admin .brand { position: fixed; inset: 0 0 auto; }
+.admin .topbar { height: 64px; background: var(--navy); }
+.admin .account { position: fixed; top: 16px; right: 24px; z-index: 3; color: white; }
+.admin .logout-button { color: white; }
+.admin .breadcrumb, .admin .sidebar-bottom { display: none; }
+.admin .nav-link { color: #344157; }
+.admin .nav-link:is(.active,:hover) { background: #eeeeff; color: #4338ca; }
+.admin .nav-link span { color: inherit; }
+.accounts .page-heading { align-items: center; flex-direction: row; }
+.accounts .table-wrap { overflow-x: auto; padding: 20px; }
+.accounts th { background: #f3f4f7; color: #465065; text-transform: none; letter-spacing: normal; font-size: 13px; }
+.accounts td { font-size: 14px; color: #415069; }
+.accounts td:first-child { font-weight: 600; color: var(--ink); }
+.accounts .role { background: #eef0ff; color: #4338ca; padding: 4px 10px; border-radius: 5px; font-size: 12px; }
+#new-user-form {
+    display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 32px;
+    background: white; border: 1px solid var(--line); border-radius: 10px; padding: 32px;
+}
+#new-user-form label { display: block; font-weight: 600; margin-bottom: 8px; }
+#new-user-form small { display: block; margin-top: 6px; color: #56647b; }
+#new-user-form .actions {
+    grid-column: 1/-1; display: flex; align-items: center; justify-content: flex-end;
+    gap: 24px; padding-top: 18px; border-top: 1px solid var(--line);
+}
+#new-user-form button { min-width: 100px; }
+@media (max-width: 620px) {
+    .admin .brand { position: absolute; padding: 0 12px; }
+    .admin .sidebar { padding-top: 75px; }
+    .admin .topbar { height: 0; }
+    .admin .account { position: absolute; right: 12px; }
+    .admin #user-name { display: none; }
+    #new-user-form { grid-template-columns: minmax(0,1fr); padding: 20px; gap: 16px; }
+    .accounts .table-wrap { padding: 8px; }
+}

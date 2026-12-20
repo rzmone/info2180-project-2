@@ -4,29 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dolphin CRM - New User</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="add-contact.css">
+    <link rel="stylesheet" href="css/accounts.css">
+    <script src="add-contact.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
     <script src="js/auth_users.js" defer></script>
+    <script src="js/navigation.js" defer></script>
 </head>
-<body>
-    <header>
-        <h1>Dolphin CRM</h1>
-    </header>
+<body hidden>
+    <main class="page-content accounts">
+        <div class="page-heading"><h1>New User</h1></div>
+        <div id="feedback-msg" role="status"></div>
 
-    <aside>
-        <nav>
-            <ul>
-                <li><a href="dashboard.html">Home</a></li>
-                <li><a href="new-contact.html">New Contact</a></li>
-                <li><a href="users.html">Users</a></li>
-                <li><button type="button" id="logout-btn">Logout</button></li>
-            </ul>
-        </nav>
-    </aside>
-
-    <main>
-        <h2>New User</h2>
-        <div id="feedback-msg"></div>
-
-        <form id="new-user-form">
+        <form method="post" id="new-user-form">
             <div>
                 <label for="firstname">First Name</label>
                 <input type="text" id="firstname" name="firstname" placeholder="Jane" required>
@@ -41,7 +32,8 @@
             </div>
             <div>
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-help" required>
+                <small id="password-help">Use at least 8 characters, including a capital letter and a number.</small>
             </div>
             <div>
                 <label for="role">Role</label>
@@ -50,7 +42,7 @@
                     <option value="Admin">Admin</option>
                 </select>
             </div>
-            <button type="submit">Save</button>
+            <div class="actions"><a href="users.html">Cancel</a><button class="primary-button" type="submit">Save</button></div>
         </form>
     </main>
 </body>
